@@ -31,6 +31,8 @@
 | `0x37` | `RELAY_OFF`                            | `C.055`           | Relay turned off.                                                                       |
 | `0x38` | `RESTART`                              | `C.056`           | Microcontroller program restart.                                                        |
 | `0x39` | `WATCHDOG_RESTART`                     | `C.057`           | Watchdog restart.                                                                       |
+| `0x3c` | `POWER_ALL_OFF`                        | `C.060`           | Voltage absent on all phases.                                                           |
+| `0x3d` | `POWER_ALL_ON`                         | `C.061`           | Voltage present on all phases.                                                          |
 | `0x40` | `VA_MAX_OK`                            | `C.064`           | Voltage phase `A` returned to normal after high.                                        |
 | `0x41` | `VA_MAX_OVER`                          | `C.065`           | Voltage phase `A` above maximum threshold.                                              |
 | `0x42` | `VA_MIN_OK`                            | `C.066`           | Voltage phase `A` returned to normal after low.                                         |

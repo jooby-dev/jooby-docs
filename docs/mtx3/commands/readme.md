@@ -520,6 +520,13 @@ There are `2` types of command direction:
             <td>Get meter info.</td>
         </tr>
         <tr>
+            <td><code>0x7c</code></td>
+            <td><code>GetPushEvents</code></td>
+            <td><code>READ_ONLY</code></td>
+            <td><a href="./GetPushEvents.md#request">request</a> / <a href="./GetPushEvents.md#response">response</a></td>
+            <td>Read stored voltage push events.</td>
+        </tr>
+        <tr>
             <td><code>0xfe</code></td>
             <td><code>ErrorResponse</code></td>
             <td><code>READ_ONLY</code></td>

@@ -17,7 +17,13 @@ The command access level is [READ_WRITE](../basics.md#command-access-level).
 | `1`  | `uint8` | [define 1](./GetOperatorParametersExtended.md#define-1)                                                                |
 | `1`  | `uint8` | timeout for relay reactivation by button after deactivation due to `IMAX`, `PMAX`, `IDIFF`, or `COSFI` limits, seconds |
 | `1`  | `uint8` | timeout for relay activation upon restoration of quality voltage, seconds                                              |
-| `5`  | `uint8` | reserved bytes                                                                                                         |
+| `1`  | `uint8` | `timeoutOnPhaseDebounce`: phase-voltage restoration debounce, seconds                                                  |
+| `1`  | `uint8` | `timeoutOffPhaseDebounce`: phase-voltage loss debounce, seconds                                                        |
+| `1`  | `uint8` | `timeoutQualityVoltage`: voltage-quality event timeout, seconds                                                        |
+| `1`  | `uint8` | `pushEventsConfig`: [push-event configuration](./GetOperatorParametersExtended.md#push-event-configuration)            |
+| `1`  | `uint8` | reserved (ignored on decode; written as `0x00`)                                                                        |
+
+The three push-event timeouts accept integer values `0..255` seconds. When encoding with jooby-codec, omitted timeouts encode as zero, and omitted flags in `pushEventsConfig` encode as false. Omitting the entire mask writes zero; it does not preserve existing settings.
 
 `BLOCK_KEY_OPTOPORT` in `define1` is a boolean flag.
 Writing `true` sets both bits `2` and `3` (mask `0x0c`); writing `false` clears both bits.
@@ -72,7 +78,7 @@ With all other `define1` flags clear, the byte is `0x0c` for `true` and `0x00` f
         <td><code>0x05</code></td>
     </tr>
     <tr>
-        <td>reserved bytes</td>
+        <td>three push-event timeouts, configuration, and reserved byte</td>
         <td><code>0</code></td>
         <td><code>0x0000000000</code></td>
     </tr>
@@ -86,6 +92,13 @@ With `BLOCK_KEY_OPTOPORT: true` and all other `define1` flags `false`, the `defi
 All other parameters are the same as in the previous example.
 
 Command hex dump: `40 09 01 0c 00 05 0000000000`
+
+
+#### Push-event configuration example
+
+Command hex dump: `40 09 01 00 00 05 0203041500`
+
+The three timeouts are 2, 3, and 4 seconds. Mask `0x15` enables push events, phase-voltage on/off events, and critical statuses; the reset and voltage-quality flags are clear.
 
 
 ## Response
@@ -110,3 +123,5 @@ Command hex dump: `40 00`
 ## See also
 
 * [Access level](../basics.md#command-access-level)
+
+* [GetPushEvents](./GetPushEvents.md)
